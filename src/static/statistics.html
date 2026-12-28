@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Statistics — CalcLab</title><link rel="stylesheet" href="./styles.css"></head>
+<body data-page="statistics">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="./index.html"><span class="brand-mark">C</span><span>CalcLab</span></a>
+      <nav class="nav-list" aria-label="Calculators">
+        <a class="nav-item" href="./index.html"><span>⌗</span> Expression</a><a class="nav-item" href="./scientific.html"><span>∑</span> Scientific</a>
+        <a class="nav-item" href="./finance.html"><span>↗</span> Finance</a><a class="nav-item active" href="./statistics.html"><span>◫</span> Statistics</a><a class="nav-item" href="./converter.html"><span>⇄</span> Converter</a>
+      </nav><div class="sidebar-footer"><span class="status-dot"></span>All calculations run locally</div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><p class="eyebrow">Data tools</p><h1>Statistics</h1></div><button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme">◐</button></header>
+      <section class="statistics-layout">
+        <article class="panel"><h2>Enter dataset</h2><label for="datasetInput">Numbers separated by commas or spaces</label><textarea id="datasetInput" rows="8">12, 18, 24, 24, 31, 42, 55</textarea><button class="primary-button" id="calculateStats" type="button">Analyze data</button></article>
+        <article class="panel stats-grid"><div><span>Count</span><strong id="statCount">7</strong></div><div><span>Mean</span><strong id="statMean">29.43</strong></div><div><span>Median</span><strong id="statMedian">24</strong></div><div><span>Minimum</span><strong id="statMin">12</strong></div><div><span>Maximum</span><strong id="statMax">55</strong></div><div><span>Range</span><strong id="statRange">43</strong></div><div><span>Variance</span><strong id="statVariance">194.53</strong></div><div><span>Std. deviation</span><strong id="statDeviation">13.947</strong></div></article>
+      </section>
+    </main>
+  </div>
+  <script src="./calculator.js"></script><script src="./app.js"></script>
+</body>
+</html>

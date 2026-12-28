@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Scientific — CalcLab</title><link rel="stylesheet" href="./styles.css"></head>
+<body data-page="scientific">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="./index.html"><span class="brand-mark">C</span><span>CalcLab</span></a>
+      <nav class="nav-list" aria-label="Calculators">
+        <a class="nav-item" href="./index.html"><span>⌗</span> Expression</a><a class="nav-item active" href="./scientific.html"><span>∑</span> Scientific</a>
+        <a class="nav-item" href="./finance.html"><span>↗</span> Finance</a><a class="nav-item" href="./statistics.html"><span>◫</span> Statistics</a><a class="nav-item" href="./converter.html"><span>⇄</span> Converter</a>
+      </nav>
+      <div class="sidebar-footer"><span class="status-dot"></span>All calculations run locally</div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><p class="eyebrow">Advanced tools</p><h1>Scientific functions</h1></div><button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme">◐</button></header>
+      <section class="tool-grid">
+        <article class="panel tool-card"><h2>Power &amp; roots</h2><div class="form-grid"><label>Base <input id="powerBase" type="number" value="8"></label><label>Exponent <input id="powerExponent" type="number" value="3"></label></div><button class="primary-button" data-action="power">Calculate</button><div class="result-box"><span>Base<sup>exponent</sup></span><strong id="powerResult">512</strong></div></article>
+        <article class="panel tool-card"><h2>Logarithms</h2><div class="form-grid"><label>Value <input id="logValue" type="number" value="100"></label><label>Base <input id="logBase" type="number" value="10"></label></div><button class="primary-button" data-action="logarithm">Calculate</button><div class="result-box"><span>log<sub>base</sub>(value)</span><strong id="logResult">2</strong></div></article>
+        <article class="panel tool-card"><h2>Trigonometry</h2><div class="form-grid"><label>Angle <input id="angleValue" type="number" value="30"></label><label>Unit <select id="angleUnit"><option value="degrees">Degrees</option><option value="radians">Radians</option></select></label></div><button class="primary-button" data-action="trig">Calculate</button><div class="trig-results"><div><span>sin</span><strong id="sinResult">0.5</strong></div><div><span>cos</span><strong id="cosResult">0.866025</strong></div><div><span>tan</span><strong id="tanResult">0.577350</strong></div></div></article>
+        <article class="panel tool-card"><h2>Number tools</h2><label>Integer <input id="factorialValue" type="number" value="10" min="0"></label><button class="primary-button" data-action="number">Calculate</button><div class="result-box"><span>Factorial</span><strong id="factorialResult">3,628,800</strong></div><div class="result-box"><span>Square / cube root</span><strong id="rootResult">3.162 / 2.154</strong></div></article>
+      </section>
+    </main>
+  </div>
+  <script src="./calculator.js"></script><script src="./app.js"></script>
+</body>
+</html>
