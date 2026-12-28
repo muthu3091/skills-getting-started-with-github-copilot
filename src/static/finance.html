@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Finance — CalcLab</title><link rel="stylesheet" href="./styles.css"></head>
+<body data-page="finance">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="./index.html"><span class="brand-mark">C</span><span>CalcLab</span></a>
+      <nav class="nav-list" aria-label="Calculators">
+        <a class="nav-item" href="./index.html"><span>⌗</span> Expression</a><a class="nav-item" href="./scientific.html"><span>∑</span> Scientific</a>
+        <a class="nav-item active" href="./finance.html"><span>↗</span> Finance</a><a class="nav-item" href="./statistics.html"><span>◫</span> Statistics</a><a class="nav-item" href="./converter.html"><span>⇄</span> Converter</a>
+      </nav><div class="sidebar-footer"><span class="status-dot"></span>All calculations run locally</div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><p class="eyebrow">Planning tools</p><h1>Loan calculator</h1></div><button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme">◐</button></header>
+      <section class="finance-layout">
+        <article class="panel finance-form"><h2>Loan details</h2>
+          <label>Principal amount <div class="input-prefix"><span>$</span><input id="loanPrincipal" type="number" value="250000"></div></label>
+          <label>Annual interest rate <div class="input-suffix"><input id="loanRate" type="number" value="6.5" step="0.1"><span>%</span></div></label>
+          <label>Loan term <div class="input-suffix"><input id="loanYears" type="number" value="30"><span>years</span></div></label>
+          <button class="primary-button" id="calculateLoan" type="button">Calculate payment</button>
+        </article>
+        <article class="panel finance-summary"><p class="eyebrow">Estimated monthly payment</p><div class="hero-result" id="monthlyPayment">$1,580.17</div>
+          <div class="summary-grid"><div><span>Total principal</span><strong id="totalPrincipal">$250,000</strong></div><div><span>Total interest</span><strong id="totalInterest">$318,861</strong></div><div><span>Total paid</span><strong id="totalPaid">$568,861</strong></div></div>
+          <div class="amortization-bar"><span id="principalBar"></span></div><div class="bar-legend"><span><i class="principal-key"></i>Principal</span><span><i class="interest-key"></i>Interest</span></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="./calculator.js"></script><script src="./app.js"></script>
+</body>
+</html>

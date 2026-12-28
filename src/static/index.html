@@ -1,50 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mergington High School Activities</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <header>
-      <h1>Mergington High School</h1>
-      <h2>Extracurricular Activities</h2>
-    </header>
-
-    <main>
-      <section id="activities-container">
-        <h3>Available Activities</h3>
-        <div id="activities-list">
-          <!-- Activities will be loaded here -->
-          <p>Loading activities...</p>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>CalcLab — Advanced Calculator</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-page="calculator">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="./index.html" aria-label="CalcLab home"><span class="brand-mark">C</span><span>CalcLab</span></a>
+      <nav class="nav-list" aria-label="Calculators">
+        <a class="nav-item active" href="./index.html"><span>⌗</span> Expression</a>
+        <a class="nav-item" href="./scientific.html"><span>∑</span> Scientific</a>
+        <a class="nav-item" href="./finance.html"><span>↗</span> Finance</a>
+        <a class="nav-item" href="./statistics.html"><span>◫</span> Statistics</a>
+        <a class="nav-item" href="./converter.html"><span>⇄</span> Converter</a>
+      </nav>
+      <div class="sidebar-footer"><span class="status-dot"></span>All calculations run locally</div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">Workspace</p><h1>Expression calculator</h1></div>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme">◐</button>
+      </header>
+      <section class="calculator-layout">
+        <div class="panel expression-panel">
+          <div class="display">
+            <div class="display-label">Expression</div>
+            <input id="expressionInput" class="expression-input" type="text" value="(2 + 3) * sqrt(16) - 4" aria-label="Enter a mathematical expression" autocomplete="off">
+            <div class="display-result" id="expressionResult">16</div>
+          </div>
+          <div class="keypad" id="expressionKeys" aria-label="Calculator keypad">
+            <button data-value="("> ( </button><button data-value=")"> ) </button><button data-action="backspace">⌫</button><button data-action="clear" class="key-danger">C</button>
+            <button data-value="sin(">sin</button><button data-value="cos(">cos</button><button data-value="tan(">tan</button><button data-value="/" class="key-op">÷</button>
+            <button data-value="7">7</button><button data-value="8">8</button><button data-value="9">9</button><button data-value="*" class="key-op">×</button>
+            <button data-value="4">4</button><button data-value="5">5</button><button data-value="6">6</button><button data-value="- " class="key-op">−</button>
+            <button data-value="1">1</button><button data-value="2">2</button><button data-value="3">3</button><button data-value="+ " class="key-op">+</button>
+            <button data-value="0">0</button><button data-value=".">.</button><button data-value="^">^</button><button data-action="calculate" class="key-equals">=</button>
+          </div>
         </div>
-      </section>
-
-      <section id="signup-container">
-        <h3>Sign Up for an Activity</h3>
-        <form id="signup-form">
-          <div class="form-group">
-            <label for="email">Student Email:</label>
-            <input type="email" id="email" required placeholder="your-email@mergington.edu" />
-          </div>
-          <div class="form-group">
-            <label for="activity">Select Activity:</label>
-            <select id="activity" required>
-              <option value="">-- Select an activity --</option>
-              <!-- Activity options will be loaded here -->
-            </select>
-          </div>
-          <button type="submit">Sign Up</button>
-        </form>
-        <div id="message" class="hidden"></div>
+        <aside class="panel history-panel">
+          <div class="panel-heading"><h2>Recent calculations</h2><button id="clearHistory" class="text-button" type="button">Clear</button></div>
+          <div id="historyList" class="history-list"></div>
+        </aside>
       </section>
     </main>
-
-    <footer>
-      <p>&copy; 2023 Mergington High School</p>
-    </footer>
-
-    <script src="app.js"></script>
-  </body>
+  </div>
+  <script src="./calculator.js"></script>
+  <script src="./app.js"></script>
+</body>
 </html>

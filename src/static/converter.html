@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Converter — CalcLab</title><link rel="stylesheet" href="./styles.css"></head>
+<body data-page="converter">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="./index.html"><span class="brand-mark">C</span><span>CalcLab</span></a>
+      <nav class="nav-list" aria-label="Calculators">
+        <a class="nav-item" href="./index.html"><span>⌗</span> Expression</a><a class="nav-item" href="./scientific.html"><span>∑</span> Scientific</a>
+        <a class="nav-item" href="./finance.html"><span>↗</span> Finance</a><a class="nav-item" href="./statistics.html"><span>◫</span> Statistics</a><a class="nav-item active" href="./converter.html"><span>⇄</span> Converter</a>
+      </nav><div class="sidebar-footer"><span class="status-dot"></span>All calculations run locally</div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><p class="eyebrow">Unit tools</p><h1>Unit converter</h1></div><button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme">◐</button></header>
+      <section class="converter-layout panel">
+        <div class="converter-category"><label for="conversionCategory">Category</label><select id="conversionCategory"><option value="length">Length</option><option value="mass">Mass</option><option value="temperature">Temperature</option><option value="time">Time</option><option value="data">Data</option></select></div>
+        <div class="conversion-row"><label>From<input id="convertValue" type="number" value="1"><select id="convertFrom"></select></label><button id="swapUnits" class="swap-button" type="button" aria-label="Swap units">⇄</button><label>To<div class="conversion-output" id="convertResult">100</div><select id="convertTo"></select></label></div>
+      </section>
+    </main>
+  </div>
+  <script src="./calculator.js"></script><script src="./app.js"></script>
+</body>
+</html>
