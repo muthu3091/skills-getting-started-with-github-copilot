@@ -1,86 +1,128 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const activitiesList = document.getElementById("activities-list");
-  const activitySelect = document.getElementById("activity");
-  const signupForm = document.getElementById("signup-form");
-  const messageDiv = document.getElementById("message");
+  const historyList = document.getElementById("history-list");
+  const yearFilter = document.getElementById("year-filter");
+  const searchInput = document.getElementById("history-search");
+  const resultCount = document.getElementById("result-count");
+  const emptyState = document.getElementById("empty-state");
 
-  // Function to fetch activities from API
-  async function fetchActivities() {
-    try {
-      const response = await fetch("/activities");
-      const activities = await response.json();
+  const history = [
+    {
+      date: "2025-11-18",
+      year: "2025-26",
+      category: "Academic",
+      title: "Midyear progress review",
+      detail: "Maintaining strong progress across core subjects. Current GPA: 3.8.",
+      status: "On track",
+    },
+    {
+      date: "2025-10-04",
+      year: "2025-26",
+      category: "Activities",
+      title: "Joined the Robotics Club",
+      detail: "Participating in the school's fall build challenge with the design team.",
+      status: "In progress",
+    },
+    {
+      date: "2025-09-02",
+      year: "2025-26",
+      category: "Attendance",
+      title: "Started Grade 11",
+      detail: "Returned for the 2025–2026 school year with 96% attendance last year.",
+      status: "Recorded",
+    },
+    {
+      date: "2025-05-28",
+      year: "2024-25",
+      category: "Achievement",
+      title: "Science fair finalist",
+      detail: "Recognized for a collaborative project on renewable energy storage.",
+      status: "Awarded",
+    },
+    {
+      date: "2025-01-16",
+      year: "2024-25",
+      category: "Academic",
+      title: "Completed Algebra II",
+      detail: "Earned course credit with a final grade of A−.",
+      status: "Completed",
+    },
+    {
+      date: "2024-09-03",
+      year: "2024-25",
+      category: "Activities",
+      title: "Joined the Chess Club",
+      detail: "Attended weekly meetings and represented the school at a local meet.",
+      status: "Completed",
+    },
+    {
+      date: "2023-09-05",
+      year: "2023-24",
+      category: "Academic",
+      title: "Enrolled at Mergington High School",
+      detail: "Started Grade 9 and met with advisor Ms. Rivera to plan the year.",
+      status: "Recorded",
+    },
+  ];
 
-      // Clear loading message
-      activitiesList.innerHTML = "";
-
-      // Populate activities list
-      Object.entries(activities).forEach(([name, details]) => {
-        const activityCard = document.createElement("div");
-        activityCard.className = "activity-card";
-
-        const spotsLeft = details.max_participants - details.participants.length;
-
-        activityCard.innerHTML = `
-          <h4>${name}</h4>
-          <p>${details.description}</p>
-          <p><strong>Schedule:</strong> ${details.schedule}</p>
-          <p><strong>Availability:</strong> ${spotsLeft} spots left</p>
-        `;
-
-        activitiesList.appendChild(activityCard);
-
-        // Add option to select dropdown
-        const option = document.createElement("option");
-        option.value = name;
-        option.textContent = name;
-        activitySelect.appendChild(option);
-      });
-    } catch (error) {
-      activitiesList.innerHTML = "<p>Failed to load activities. Please try again later.</p>";
-      console.error("Error fetching activities:", error);
-    }
+  function formatDate(date) {
+    return new Intl.DateTimeFormat("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(`${date}T00:00:00Z`));
   }
 
-  // Handle form submission
-  signupForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
+  function renderHistory() {
+    const selectedYear = yearFilter.value;
+    const query = searchInput.value.trim().toLowerCase();
+    const filteredHistory = history.filter((entry) => {
+      const matchesYear = selectedYear === "all" || entry.year === selectedYear;
+      const searchableText = `${entry.category} ${entry.title} ${entry.detail}`.toLowerCase();
+      return matchesYear && searchableText.includes(query);
+    });
 
-    const email = document.getElementById("email").value;
-    const activity = document.getElementById("activity").value;
+    historyList.replaceChildren();
+    filteredHistory.forEach((entry) => {
+      const item = document.createElement("li");
+      item.className = "history-item";
 
-    try {
-      const response = await fetch(
-        `/activities/${encodeURIComponent(activity)}/signup?email=${encodeURIComponent(email)}`,
-        {
-          method: "POST",
-        }
-      );
+      const marker = document.createElement("span");
+      marker.className = `timeline-marker marker-${entry.category.toLowerCase()}`;
+      marker.setAttribute("aria-hidden", "true");
 
-      const result = await response.json();
+      const card = document.createElement("article");
+      card.className = "entry-card";
 
-      if (response.ok) {
-        messageDiv.textContent = result.message;
-        messageDiv.className = "success";
-        signupForm.reset();
-      } else {
-        messageDiv.textContent = result.detail || "An error occurred";
-        messageDiv.className = "error";
-      }
+      const topLine = document.createElement("div");
+      topLine.className = "entry-topline";
+      const category = document.createElement("span");
+      category.className = `category category-${entry.category.toLowerCase()}`;
+      category.textContent = entry.category;
+      const date = document.createElement("time");
+      date.dateTime = entry.date;
+      date.textContent = formatDate(entry.date);
+      topLine.append(category, date);
 
-      messageDiv.classList.remove("hidden");
+      const title = document.createElement("h3");
+      title.textContent = entry.title;
+      const detail = document.createElement("p");
+      detail.className = "entry-detail";
+      detail.textContent = entry.detail;
+      const status = document.createElement("span");
+      status.className = "entry-status";
+      status.textContent = entry.status;
 
-      // Hide message after 5 seconds
-      setTimeout(() => {
-        messageDiv.classList.add("hidden");
-      }, 5000);
-    } catch (error) {
-      messageDiv.textContent = "Failed to sign up. Please try again.";
-      messageDiv.className = "error";
-      messageDiv.classList.remove("hidden");
-      console.error("Error signing up:", error);
-    }
-  });
+      card.append(topLine, title, detail, status);
+      item.append(marker, card);
+      historyList.append(item);
+    });
 
-  // Initialize app
-  fetchActivities();
+    resultCount.textContent = `${filteredHistory.length} ${filteredHistory.length === 1 ? "entry" : "entries"}`;
+    emptyState.hidden = filteredHistory.length > 0;
+  }
+
+  yearFilter.addEventListener("change", renderHistory);
+  searchInput.addEventListener("input", renderHistory);
+  renderHistory();
 });

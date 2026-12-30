@@ -3,47 +3,98 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mergington High School Activities</title>
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>Student History | Mergington High School</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header>
-      <h1>Mergington High School</h1>
-      <h2>Extracurricular Activities</h2>
+    <header class="topbar">
+      <a class="brand" href="#main" aria-label="Mergington High School home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>Mergington <strong>High School</strong></span>
+      </a>
+      <span class="portal-label">Student portal</span>
     </header>
 
-    <main>
-      <section id="activities-container">
-        <h3>Available Activities</h3>
-        <div id="activities-list">
-          <!-- Activities will be loaded here -->
-          <p>Loading activities...</p>
+    <main id="main" class="page-shell">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">STUDENT RECORDS</p>
+          <h1>Student history</h1>
+          <p class="page-intro">A clear view of academic progress, attendance, and school life.</p>
+        </div>
+        <span class="record-label"><span class="status-dot"></span> Sample record</span>
+      </div>
+
+      <section class="student-card" aria-labelledby="student-name">
+        <div class="student-identity">
+          <div class="avatar" aria-hidden="true">AJ</div>
+          <div>
+            <p class="eyebrow">STUDENT PROFILE</p>
+            <h2 id="student-name">Alex Johnson</h2>
+            <p class="student-meta">Grade 11 <span aria-hidden="true">·</span> Student ID 20418</p>
+          </div>
+        </div>
+        <div class="profile-detail">
+          <span class="detail-label">Advisor</span>
+          <strong>Ms. Rivera</strong>
+        </div>
+        <div class="profile-detail">
+          <span class="detail-label">Enrolled since</span>
+          <strong>September 2023</strong>
         </div>
       </section>
 
-      <section id="signup-container">
-        <h3>Sign Up for an Activity</h3>
-        <form id="signup-form">
-          <div class="form-group">
-            <label for="email">Student Email:</label>
-            <input type="email" id="email" required placeholder="your-email@mergington.edu" />
-          </div>
-          <div class="form-group">
-            <label for="activity">Select Activity:</label>
-            <select id="activity" required>
-              <option value="">-- Select an activity --</option>
-              <!-- Activity options will be loaded here -->
-            </select>
-          </div>
-          <button type="submit">Sign Up</button>
-        </form>
-        <div id="message" class="hidden"></div>
+      <section class="summary-grid" aria-label="Student summary">
+        <article class="summary-card">
+          <span class="summary-label">Current GPA</span>
+          <strong class="summary-value">3.8<span class="summary-unit">/ 4.0</span></strong>
+          <span class="summary-note">Strong academic progress</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Attendance</span>
+          <strong class="summary-value">96<span class="summary-unit">%</span></strong>
+          <span class="summary-note">This academic year</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Credits earned</span>
+          <strong class="summary-value">18</strong>
+          <span class="summary-note">On track for graduation</span>
+        </article>
       </section>
-    </main>
 
-    <footer>
-      <p>&copy; 2023 Mergington High School</p>
-    </footer>
+      <section class="history-panel" aria-labelledby="history-title">
+        <div class="history-heading">
+          <div>
+            <p class="eyebrow">YOUR JOURNEY</p>
+            <h2 id="history-title">Academic &amp; activity timeline</h2>
+            <p class="history-description">Milestones and updates from Alex's time at Mergington.</p>
+          </div>
+          <span id="result-count" class="result-count" aria-live="polite"></span>
+        </div>
+
+        <div class="filters">
+          <label class="filter-field" for="year-filter">
+            <span>School year</span>
+            <select id="year-filter">
+              <option value="all">All years</option>
+              <option value="2025-26">2025–2026</option>
+              <option value="2024-25">2024–2025</option>
+              <option value="2023-24">2023–2024</option>
+            </select>
+          </label>
+          <label class="filter-field search-field" for="history-search">
+            <span>Search history</span>
+            <input id="history-search" type="search" placeholder="Try ‘science’ or ‘club’" />
+          </label>
+        </div>
+
+        <ol id="history-list" class="history-list" aria-label="Student history entries"></ol>
+        <p id="empty-state" class="empty-state" hidden>No history entries match those filters.</p>
+      </section>
+
+      <p class="sample-note">This page uses sample student information for demonstration.</p>
+    </main>
 
     <script src="app.js"></script>
   </body>
